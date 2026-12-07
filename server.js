@@ -37,7 +37,7 @@ const server=http.createServer(async(req,res)=>{
    if(origin && !sameOrigin && !allowedOrigins.has(origin)){json(res,403,{error:'This origin is not allowed.'});return;}
    if(origin && allowedOrigins.has(origin)){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');}
    if(req.method==='OPTIONS'){res.writeHead(204).end();return;}
-   if(url.pathname==='/api/health' && req.method==='GET'){json(res,200,{ok:true,aiConfigured:!!process.env.OPENAI_API_KEY});return;}
+   if(url.pathname==='/api/health' && req.method==='GET'){json(res,200,{ok:true,mode:'reference',knowledge:'customer-general-banking',aiConfigured:false});return;}
    if(url.pathname!=='/api/chat'){json(res,404,{error:'Not found.'});return;}
    if(req.method!=='POST'){res.setHeader('Allow','POST');json(res,405,{error:'Use POST.'});return;}
    if(!req.headers['content-type']?.startsWith('application/json')){json(res,415,{error:'Use application/json.'});return;}
@@ -49,18 +49,18 @@ const server=http.createServer(async(req,res)=>{
    const body=await readJson(req);
    let messages;
    try{messages=validateMessages(body.messages);}catch(error){json(res,400,{error:error.message});return;}
-   try{json(res,200,await answerChat(messages));}catch(error){json(res,error.status||502,{error:error.name==='TimeoutError'?'The AI service timed out. Please try again.':error.status?error.message:'The AI service is unavailable. Please try again later.'});}
+   try{json(res,200,await answerChat(messages,{context:body.context,language:body.language}));}catch(error){json(res,error.status||502,{error:error.name==='TimeoutError'?'The AI service timed out. Please try again.':error.status?error.message:'The AI service is unavailable. Please try again later.'});}
    return;
   }
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'}).end();return;}
   if(url.pathname==='/__reload' && !production){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache',Connection:'keep-alive'});res.write(': connected\n\n');clients.add(res);req.on('close',()=>clients.delete(res));return;}
   const relative=decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html';
-  if(!['index.html','workspace.html'].includes(relative) && !/^src\/[a-zA-Z0-9_-]+\.(js|css)$/.test(relative)){res.writeHead(404).end('Not found');return;}
+  if(relative!=='index.html' && !/^src\/[a-zA-Z0-9_-]+\.(js|css)$/.test(relative)){res.writeHead(404).end('Not found');return;}
   let body=await readFile(path.join(root,relative));
   if(relative.endsWith('.html')&&!production)body=body.toString().replace('</body>',`${reload}</body>`);
   res.writeHead(200,{'Content-Type':types[path.extname(relative)],'Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:body);
  }catch(error){if(!res.headersSent){json(res,error.status||404,{error:error.status?error.message:'Not found.'});}else res.end();}
 });
 server.requestTimeout=45000;
-if(!production){let timer;const refresh=()=>{clearTimeout(timer);timer=setTimeout(()=>clients.forEach(client=>client.write('data: reload\n\n')),120);};watch(path.join(root,'src'),refresh);watch(root,(_,name)=>{if(['index.html','workspace.html'].includes(name))refresh();});}
-server.listen(port,host,()=>console.log(`Datum BA Discovery: http://${host}:${port} · ${process.env.OPENAI_API_KEY?'AI':'Reference'} mode`));
+if(!production){let timer;const refresh=()=>{clearTimeout(timer);timer=setTimeout(()=>clients.forEach(client=>client.write('data: reload\n\n')),120);};watch(path.join(root,'src'),refresh);watch(root,(_,name)=>{if(name==='index.html')refresh();});}
+server.listen(port,host,()=>console.log(`Datum BA Discovery: http://${host}:${port} · Reference mode`));

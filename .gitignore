@@ -5,3 +5,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Local-only superseded drafts; never publish in the public repository.
+archive/

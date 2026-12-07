@@ -1,108 +1,87 @@
-# Datum BA Discovery Experience
+# Datum Banking Experience architecture
 
-## Intent and scope
+## Approved direction
 
-A Datum-inspired consulting homepage, a reusable discovery chat panel, and the existing BA Workspace. This is a concept experience, not a replacement deployment of datumhq.com. It contains no claimed client references, unverified case studies or invented contact information.
+The approved visual reference is the mockup showing the Datum corporate header, capability tabs, an interactive office on the left and Banking Assistant on the right. The earlier BA-roadmap-focused redesign was superseded. Its files are archived and are not loaded by the active site or served by the Node runtime.
 
-## Information architecture
+## Structure
 
 ```text
-Home / index.html
-├── Hero / discovery entry point
-├── Our services: Data & AI, Cloud, Software engineering
-├── BA Discovery Agent introduction
-├── Our solutions / guided discovery entry points
-├── Our approach
-├── BA Workspace entry
-└── Contact: starts discovery; official Datum website link
-
-BA Workspace / workspace.html
-├── Operating architecture
-├── Phase A proposed implementation timeline
-├── 5 phases / 21 states
-├── State explorer
-└── HTML / Executive PDF / Full-detail PDF export
-
-Shared BA Agent
-├── Question / conversation
-├── Knowledge references
-├── New conversation
-└── Download draft discovery brief
+Datum corporate shell
+├── Our Services / Our Solutions / Industries dropdowns
+├── Success Stories / About Us / Contact Us sections
+├── Banking / Data & AI / Cloud / Software capability tabs
+└── Banking landing experience
+    ├── Datum Consulting Studio
+    │   ├── WebGL office model from the supplied local prototype
+    │   ├── 8 independently scheduled suited consultants
+    │   ├── Obstacle-aware routes and colleague avoidance
+    │   └── Camera controls, pause/resume and team selection
+    └── Datum Banking Assistant
+        ├── Segment selection
+        ├── Journey selection
+        ├── Approved Knowledge Hub excerpts
+        ├── Public source / version label
+        └── English / Vietnamese chat
 ```
 
-## Runtime architecture
+## Runtime
 
 ```mermaid
-flowchart TD
-    A[Homepage / BA Workspace] --> B[Shared chat panel]
-    B -->|Node hosting| C[POST /api/chat]
-    C --> D[Validate / origin check / request limits]
-    D --> E[Retrieve BA references]
-    E -->|API key configured| F[OpenAI Responses API]
-    F --> G[Answer + source links]
-    E -->|No API key| H[Reference extract]
-    B -->|Static GitHub Pages| I[Local knowledge lookup]
-    I --> H
-    H --> G
-    G --> B
-    B --> J[User downloads draft brief]
+flowchart LR
+    A[Corporate landing] --> B[WebGL office]
+    B --> C[Local motion simulation]
+    A --> D[Inline Banking Assistant]
+    D -->|Node hosting| E[POST /api/chat]
+    E --> F[Validate messages and context]
+    F --> G[Approved customer-general routing]
+    D -->|GitHub Pages| G
+    G --> H[Answer / choices / source / context]
+    H --> D
 ```
 
-The current retrieval is a small, deterministic keyword search over public project data. It is not vector retrieval or a connected enterprise knowledge hub. Context includes lifecycle definitions, State 01 AI applicability, handoff boundaries and proposed milestones. New catalog content can be added to `src/knowledge.js` when verified.
+Office motion is entirely local and decorative. It never calls AI, reads customer messages, sends requests or changes chat state. The scene and the assistant share only the landing page layout.
 
-## Module ownership
+## Motion
 
-| File | Responsibility |
+The miniature office uses WebGL with generated mesh primitives and neutral material colors. The architecture was reused from the existing 127.0.0.1:8766 office. Character rigs were rebuilt with navy/charcoal jackets, white shirts, ties, lapels, trouser legs, articulated arms and leather shoes.
+
+Each consultant has a state machine:
+
+```text
+desk → standing → walking out → activity → walking back → sitting → desk
+```
+
+Schedules are staggered with varied desk rest periods. At most three characters leave their desk concurrently. Routes avoid known furniture bounds and re-plan around colleagues when blocked. Walking uses smoothed speed and heading, distance-based gait, arm/leg movement and short activity gestures. Offscreen/hidden scenes stop advancing. Reduced-motion starts the scene paused; a user can pause/resume explicitly. The drawing buffer is limited to 2.5M pixels.
+
+## Knowledge boundary
+
+Only the six supplied CUSTOMER_GENERAL / PUBLISHED Lending summaries from the existing local Knowledge Hub package were imported. The public bundle retains titles, versions and public Knowledge Hub root links. It omits internal admin/revision URLs, hashes and evidence IDs. English excerpts are translations of the supplied Vietnamese summaries, with no added lending rules.
+
+The current assistant is reference-only, even if a historical OPENAI_API_KEY environment variable exists. There is no autonomous banking advice or model call. Unsupported topics identify the content gap. Conversation state stays in page memory and in request payloads, without a server database or analytics log. New conversation clears this local state after confirmation.
+
+## Modules
+
+| Module | Responsibility |
 | --- | --- |
-| `index.html`, `src/site.css`, `src/site.js` | Consulting homepage, geometric visuals, responsive navigation |
-| `workspace.html`, `src/app.js`, `src/styles.css` | Existing BA roadmap, state selection and exports |
-| `src/data.js` | Lifecycle content, dates and milestones |
-| `src/chat.js`, `src/chat.css` | Shared accessible chat panel, in-memory conversation and brief download |
-| `src/knowledge.js` | Curated references, retrieval and explicit reference fallback |
-| `src/config.js` | Optional public backend origin; never credentials |
-| `lib/chat-service.js` | Input validation, grounded model instructions, provider adapter |
-| `server.js` | Static allowlist, API routing, environment config, CORS, request limits |
-| `.env.example` | Server environment variable names only |
-| `tests/chat.test.js` | Retrieval, request validation, fallback and provider adapter checks |
+| `site.js` / `site.css` | Corporate menus, capability panels, keyboard navigation and approved visual structure |
+| `office.js` | Meshes, suit rigs, camera and picking |
+| `office-motion.js` | Pure deterministic simulation, scheduling, routing and avoidance |
+| `chat.js` | Inline conversation, choices, language, source labels and error recovery |
+| `knowledge.js` | Guided reference routing and context normalization |
+| `banking-content.js` | Public customer-general source excerpts |
+| `chat-service.js` | Request validation and server reference adapter |
+| `server.js` | Static files, chat API, origins, payload/request limits and local reload |
 
-## Deployment modes
+## Verification
 
-### GitHub Pages
+- Guided banking navigation, English/Vietnamese excerpts and unsupported-topic boundaries.
+- Invalid message roles, payload limits and context normalization.
+- No internal revision/evidence metadata in the public knowledge package.
+- A simulated 10-minute office run: all eight consultants leave desks, at most three active, return-to-desk transitions and no furniture-center collisions.
+- Pause freezes motion; resume clamps elapsed time to prevent teleportation.
+- Live browser review for the layout, camera, menu and guided conversation.
 
-Publishes the static homepage, workspace and Reference-mode chat. No server execution or API key is possible on Pages. All static knowledge is public, matching the existing public roadmap. `chatApiBase` stays blank. Both PDF modes remain available from the workspace.
+## Deployment
 
-### Node backend with AI
-
-Deploy this same repository to a Node-capable host, with `npm start`, `HOST=0.0.0.0`, `NODE_ENV=production`, `OPENAI_API_KEY`, and an optional `OPENAI_MODEL` override. Hosting frontend and backend together avoids CORS configuration. For a separate Pages frontend, set `chatApiBase` to the HTTPS backend origin, and configure `ALLOWED_ORIGINS=https://luan92it-prog.github.io` on the backend.
-
-No new hosting account, paid service or live provider key has been configured by this implementation. AI calls can incur provider costs when a key is enabled. Reference mode does not call a model.
-
-## Conversation and boundary behavior
-
-- User and assistant messages stay in page memory; no local storage, database, CRM or server-side conversation log.
-- Up to 12 recent messages are sent per API request, with role/length validation. Provider requests use `store: false`; provider data handling is still governed by the configured API account and provider policies.
-- Client context is inserted as user messages, never as trusted model instructions.
-- Responses use text nodes, not unsanitized HTML.
-- Requests have a 30-second upstream timeout, size limits and 20-request / 10-minute process-local rate limit per socket address. A reverse proxy may group users into one limit; a multi-instance production service needs shared rate limiting and cost controls.
-- No Features Catalog, CRM, booking, live document search, image generation or autonomous handoff tool is connected.
-- Downloaded brief contains conversation excerpts and a BA review checklist, not a model-verified requirements specification.
-- Scope, feasibility and requirements remain subject to internal BA confirmation.
-
-## Implementation status
-
-| Stage | Status |
-| --- | --- |
-| Homepage and shared visual system | Implemented; desktop visually checked |
-| Preserve BA Workspace and exports | Implemented; print mode logic checked |
-| Chat UI, source links, draft brief | Implemented; reference response visually checked |
-| Backend and model adapter | Implemented; adapter tested with a mocked provider |
-| Live AI model verification | Pending server-side API key |
-| Enterprise knowledge / Features Catalog | Future integration; source access not supplied |
-
-## Next integration sequence
-
-1. Configure the chosen backend and provider key using host secrets.
-2. Verify a real bilingual discovery conversation and refusal to invent unsupported facts.
-3. Connect approved Features Catalog / Knowledge Hub with document-level access controls and source versioning.
-4. Add evaluated discovery, indicative flow and mockup tools; retain a BA review checkpoint.
-5. Add explicit user-approved handoff through an authorized CRM or team workflow.
+GitHub Pages works without a backend or key because the public approved knowledge package is bundled with the client. Node hosting also validates and routes requests on the server. The server does not expose the archive, environment files or implementation modules under `lib/`. A broader public deployment should publish only `index.html` and `src/`; archival content is retained for project history, not navigation.

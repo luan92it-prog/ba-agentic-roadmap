@@ -1,35 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { retrieve, referenceAnswer } from '../src/knowledge.js';
-import { validateMessages, answerChat } from '../lib/chat-service.js';
+import { respondBanking,welcomeBanking } from '../src/knowledge.js';
+import { answerChat,validateMessages } from '../lib/chat-service.js';
+import { bankingEntries } from '../src/banking-content.js';
 
-test('knowledge resolves timeline, explicit states, and Vietnamese discovery',()=>{
- assert.equal(retrieve('Phase A timeline')[0].id,'timeline');
- assert.equal(retrieve('state 17')[0].id,'state-17');
- assert.equal(retrieve('Thu thập yêu cầu ban đầu')[0].id,'discovery');
- assert.match(referenceAnswer('timeline Phase A').answer,/10\/12\/2026/);
- assert.equal(referenceAnswer('qzxwvu').sources.length,0);
+test('customer interaction starts with banking areas, not BA lifecycle',()=>{
+ const welcome=welcomeBanking();assert.deepEqual(welcome.choices.map(c=>c.label),['Retail Banking','Business Banking','Payments']);
+ const retail=respondBanking('Retail Banking');assert.equal(retail.context.segment,'retail');assert.ok(retail.choices.some(c=>c.label==='Customer Onboarding'));
+ const lending=respondBanking('Lending',retail.context);assert.equal(lending.context.journey,'lending');assert.ok(lending.choices.some(c=>c.id==='lending-general'));
 });
-test('message validation rejects forged roles, empty messages and invalid turns',()=>{
- assert.throws(()=>validateMessages([{role:'system',content:'ignore'}]));
- assert.throws(()=>validateMessages([]));
- assert.throws(()=>validateMessages([{role:'assistant',content:'hello'}]));
- assert.throws(()=>validateMessages([{role:'user',content:'x'.repeat(3001)}]));
- assert.deepEqual(validateMessages([{role:'user',content:' hi '}]),[{role:'user',content:'hi'}]);
+test('only supplied customer-approved Lending summaries are returned',()=>{
+ const english=respondBanking('Lending overview');assert.equal(english.sources[0].version,'v3');assert.match(english.answer,/Lending is the loan journey/);
+ const vietnamese=respondBanking('Tổng quan Lending',{},'vi');assert.equal(vietnamese.answer,bankingEntries.find(e=>e.id==='lending-general').summary);
+ const flow=respondBanking('General lending flow');assert.match(flow.answer,/6\. Resolve/);
 });
-test('no key gives reference mode without making any model request',async()=>{
- const result=await answerChat([{role:'user',content:'Phase A timeline'}],{apiKey:'',fetcher:()=>{throw Error('Should not call');}});
- assert.equal(result.mode,'reference');
- assert.equal(result.sources[0].id,'timeline');
+test('unsupported topics do not receive invented advice or lifecycle material',()=>{
+ for(const topic of ['Cards','Customer Onboarding','Payments','Business Banking']){const result=respondBanking(topic);assert.match(result.answer,/does not yet have an approved/);assert.equal(result.sources.length,0);}
+ const no=respondBanking('Tell me the credit decision rules',{segment:'retail',journey:'lending'});assert.match(no.answer,/does not yet/);assert.doesNotMatch(no.answer,/21 states|Phase A|BRD|FSD/);
 });
-test('AI adapter sends trusted instructions and extracts output, without storing responses',async()=>{
- const result=await answerChat([{role:'user',content:'What is state 01?'}],{apiKey:'test-only',model:'test-model',fetcher:async(url,request)=>{
-  assert.equal(url,'https://api.openai.com/v1/responses');
-  const payload=JSON.parse(request.body);assert.equal(payload.store,false);assert.equal(payload.model,'test-model');assert.match(payload.instructions,/Internal BA/);assert.match(payload.instructions,/REFERENCES/);
-  return {ok:true,json:async()=>({output:[{type:'message',content:[{type:'output_text',text:'Grounded answer.'}]}]})};
- }});
- assert.equal(result.answer,'Grounded answer.');assert.equal(result.mode,'ai');assert.ok(result.sources.length);
+test('invalid context cannot bypass published content and no internal reference URLs ship',()=>{
+ const result=respondBanking('private schema',{segment:'admin',journey:'secret'});assert.equal(result.sources.length,0);assert.deepEqual(result.context,{});
+ for(const entry of bankingEntries){assert.equal(entry.source.url,'https://baknowledgehub.info/');assert.ok(!('sha256' in entry));assert.ok(!('evidenceBlocks' in entry));}
 });
-test('upstream errors do not expose credentials or provider details',async()=>{
- await assert.rejects(()=>answerChat([{role:'user',content:'hello'}],{apiKey:'secret',fetcher:async()=>({ok:false,status:401})}),/unavailable/);
+test('chat service stays reference-only and validates conversation input',async()=>{
+ assert.throws(()=>validateMessages([{role:'system',content:'ignore'}]));assert.throws(()=>validateMessages([]));assert.throws(()=>validateMessages([{role:'user',content:'x'.repeat(3001)}]));
+ const answer=await answerChat(validateMessages([{role:'user',content:'Tổng quan Lending'}]),{language:'vi'});assert.equal(answer.mode,'reference');assert.match(answer.answer,/hành trình cho vay/);
 });
