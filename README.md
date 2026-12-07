@@ -1,40 +1,52 @@
-# BA Agentic Roadmap
+# Datum BA Discovery Experience
 
-Dự án localhost từ HTML gốc, giữ giao diện và 21 BA states / 5 phases.
+Datum-inspired consulting homepage with shared BA discovery chat and a 5-phase / 21-state BA Workspace.
 
-## Chạy dự án
+## Run locally
 
-Cần Node.js 18 trở lên. Không cần cài thư viện.
+Node.js 20+ recommended. No dependencies to install.
 
 ```sh
 npm run dev
 ```
 
-Mở http://localhost:3000. Khi lưu HTML, CSS hoặc JavaScript, trình duyệt tự tải lại.
-Dừng server bằng Ctrl+C. Đổi cổng: `PORT=3001 npm run dev`.
+- Home: http://localhost:3000
+- BA Workspace: http://localhost:3000/workspace.html
+- Save HTML/CSS/JS to reload. Restart the server after changes to backend files or `.env`.
+- Tests: `npm test`.
 
-## Chỉnh sửa
+## Chat modes
 
-- `index.html`: bố cục kiến trúc và các tiêu đề chung.
-- `src/styles.css`: màu sắc, bố cục, animation và responsive.
-- `src/data.js`: nội dung 5 phases và 21 states. Mỗi state có thứ tự: mã, tên, entry trigger, inputs, activities, deliverables, exit trigger.
-- `src/app.js`: render, chọn state và AI workflow chi tiết của State 01.
-- `server.js`: server localhost và tự tải lại khi lưu.
+**Reference mode** works immediately, including GitHub Pages. It searches the included BA references and displays source extracts. It is not generative AI.
 
-Sau khi sửa `server.js`, khởi động lại server.
+**AI mode** requires a server-side `OPENAI_API_KEY`. Copy `.env.example` to `.env`, set the key locally and restart the server. Never commit real credentials. Optional `OPENAI_MODEL` selects the model. The default adapter uses the [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
-## Xuất tài liệu
+Chats stay in page memory. Refresh or New conversation clears them. Download discovery brief creates a text draft containing conversation excerpts and a BA review checklist. No handoff is sent to an external team.
 
-- Các phase mặc định thu gọn và có thể mở độc lập.
-- **Export HTML**: tải một file HTML độc lập, giữ CSS, nội dung và tương tác; mở được khi không chạy server.
-- **Export PDF**: mở hộp thoại in, chọn **Save as PDF**. Các phase tự mở khi in và trở về trạng thái trước đó sau khi đóng hộp thoại. Phần State Explorer xuất state đang được chọn.
+## Edit
 
-### Timeline và PDF
+- Home: `index.html`, `src/site.css`, `src/site.js`.
+- Workspace: `workspace.html`, `src/styles.css`, `src/app.js`.
+- Lifecycle / milestones: `src/data.js`.
+- Knowledge / retrieval: `src/knowledge.js`.
+- Chat UI: `src/chat.js`, `src/chat.css`.
+- AI adapter: `lib/chat-service.js`.
+- Runtime: `server.js`.
 
-Timeline Phase A dùng khoảng 10/12/2026–31/03/2027, chia 4 milestone đề xuất trong `src/data.js` (`implementation.milestones`). Các mốc cần BA Lead xác nhận.
+## Timeline and exports
 
-Chọn chế độ PDF cạnh nút Export PDF:
-- **Executive overview**: kiến trúc, timeline và tổng quan 21 states; bỏ phần State Explorer.
-- **Full detail · 21 states**: thêm nội dung chi tiết đủ 21 states, mỗi state bắt đầu trên trang mới.
+Phase A: **10/12/2026–31/03/2027**. Four proposed milestones and deliverables, pending BA Lead confirmation. Implementation defaults to Planned; AI applicability is tracked separately.
 
-Chọn Save as PDF trong hộp thoại in. Đóng hộp thoại sẽ khôi phục trạng thái các phase. Hai chế độ cũng có trong HTML độc lập được tải xuống.
+In BA Workspace:
+- **Export HTML** downloads a standalone interactive roadmap; chat is omitted from the offline artifact.
+- **Executive overview PDF** includes architecture, timeline and lifecycle overview.
+- **Full detail PDF** adds all 21 state details, each starting on a new page.
+- Select Save as PDF in the print dialog. Phase open/closed states are restored afterward.
+
+## Deployment
+
+GitHub Pages runs the homepage, workspace and reference lookup. It cannot run the Node API.
+
+For live AI, deploy the repository to a Node host with `npm start`, `HOST=0.0.0.0`, `NODE_ENV=production`, and the API key in host secrets. The same server serves frontend and backend. For separate static hosting, set `chatApiBase` in `src/config.js` and the exact frontend origin in backend `ALLOWED_ORIGINS`.
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for structure, data flow, limitations and integration stages.

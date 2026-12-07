@@ -1,61 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agentic AI Model for BA | Lifecycle Architecture</title>
-<link rel="stylesheet" href="./src/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071f56">
+<meta name="description" content="A Datum-inspired digital consulting experience. Explore cloud, software and AI capabilities, and start discovery with the BA assistant.">
+<title>Datum · Digital innovation, built around you</title>
+<link rel="stylesheet" href="./src/site.css"><link rel="stylesheet" href="./src/chat.css">
 </head>
-<body><main class="wrap">
-<header class="page-header">
-  <a class="brand" href="#"><span class="datum-wordmark">Datum<small>Consulting</small></span><span class="brand-divider">/</span> BA AGENTIC AI</a>
-  <span class="workspace-status"><i></i> Operating model · Planning</span>
+<body>
+<header class="site-header">
+ <a href="./index.html" class="site-brand" aria-label="Datum Consulting home"><span class="brand-symbol" aria-hidden="true">⬡<i></i></span><span>Datum<small>Consulting</small></span></a>
+ <button class="menu-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">☰</button>
+ <nav id="siteNav" aria-label="Main navigation"><a href="#services">Our services</a><a href="#solutions">Our solutions</a><a href="#approach">Our approach</a><a href="./workspace.html">BA Workspace ↗</a></nav>
+ <button class="nav-contact" data-open-chat>Let’s talk <span>↗</span></button>
 </header>
-<section class="page-intro">
-  <div class="hero-geometry" aria-hidden="true"><div class="geometry-orbit orbit-one"></div><div class="geometry-orbit orbit-two"></div><div class="geometry-core"></div><span>CONNECTED INTELLIGENCE</span></div>
-  <div class="eyebrow">BUSINESS ANALYSIS / OPERATING ARCHITECTURE</div>
-  <h1>From business intent.<br><span>To intelligent delivery.</span></h1>
-  <p>A connected view of the BA lifecycle, with human expertise<br class="desktop-break"> and agentic AI working together at every defined handoff.</p>
-  <div class="overview-stats"><span><b>05</b> Lifecycle phases</span><span><b>21</b> Execution states</span><span><b>01</b> AI mapping confirmed</span></div>
+<main>
+<section class="site-hero">
+ <div class="hero-grid" aria-hidden="true"></div>
+ <div class="hero-copy"><span class="site-kicker"><i></i> TECHNOLOGY. WITH PURPOSE.</span>
+ <h1>Build what’s next.<br>Make it <em>matter.</em></h1>
+ <p>Connect your business ambition with cloud, software and AI. From the first question to a solution ready for the real world.</p>
+ <div class="hero-actions"><button class="site-button primary" data-open-chat>Explore with our BA Agent <span>↗</span></button><a href="#services" class="text-link">Discover our services <span>↓</span></a></div>
+ <div class="hero-caption"><span class="caption-line"></span> HUMAN EXPERTISE. INTELLIGENT POSSIBILITIES.</div>
+ </div>
+ <div class="hero-art" aria-hidden="true">
+  <div class="art-halo"></div><div class="art-orbit"></div>
+  <div class="cube-scene"><div class="cube"><div class="cube-face front"></div><div class="cube-face back"></div><div class="cube-face right"></div><div class="cube-face left"></div><div class="cube-face top"></div><div class="cube-face bottom"></div><div class="inner-core"></div></div></div>
+  <span class="art-node node-one"></span><span class="art-node node-two"></span><span class="art-node node-three"></span>
+  <div class="art-label"><i></i> CONNECTED INTELLIGENCE <span>01 / ∞</span></div>
+ </div>
+ <div class="hero-bottom"><span>TURNING COMPLEXITY INTO CLARITY</span><span>Explore the possibilities <b>↓</b></span></div>
 </section>
-<div class="section-heading"><span class="eyebrow">01 / ARCHITECTURE</span><div class="export-actions"><button id="exportHtml" type="button">↓ Export HTML</button><label class="pdf-mode-label" for="pdfMode">PDF</label><select id="pdfMode" aria-label="PDF export mode"><option value="executive">Executive overview</option><option value="full">Full detail · 21 states</option></select><button id="exportPdf" type="button">↓ Export PDF</button></div></div>
-<section class="architecture" aria-label="Agentic AI architecture">
-  <div class="block shared"><span class="block-kicker">KNOWLEDGE FOUNDATION</span><h2>Shared BA AI Repository</h2><p>Skills · Templates · Knowledge · Standards</p></div>
-  <div class="arrow">↓</div>
-  <div class="block project"><span class="block-kicker">PROJECT CONTEXT</span><h2>Project Repository</h2><p>Project Configuration · Documents · Business Rules</p></div>
-  <div class="arrow">↓</div>
-  <section class="general-e2e" aria-label="General BA End-to-End Orchestrator">
-    <div class="e2e-kicker">MASTER PROCESS · LIFECYCLE ORCHESTRATION</div>
-    <h2>GENERAL BA END-TO-END</h2>
-    <p>One general BA operating flow that receives a business request, establishes the engagement context and triggers the relevant BA lifecycle state(s). Each state is entered by its entry trigger and routes forward through its exit / transition trigger; rework can route back when validation fails.</p>
-    <div class="e2e-track"><span>01 · Request Intake & Context</span><span>02 · Determine BA State & Entry Trigger</span><span>03 · Orchestrate State Progression</span></div>
-  </section>
-  <div class="trigger-arrow">↓</div>
-  <div class="trigger-caption">GENERAL BA E2E TRIGGERS THE DETAILED LIFECYCLE</div>
-  <section id="phaseTimeline" class="phase-timeline" aria-label="Phase A implementation timeline"></section>
-  <section class="lifecycle">
-    <div class="life-head"><h2>BA Lifecycle Execution</h2><span>21 States · 5 Phases</span></div>
-    <div id="phases"></div>
-    <div class="ai-note">Implementation defaults to Planned · AI applicability: State 01 confirmed; remaining states pending review.</div>
-  </section>
-  <div class="arrow">↓</div>
-  <div class="block review"><span class="block-kicker">HUMAN CHECKPOINT</span><h2>BA Review &amp; Validation</h2><p>Human-in-the-loop · Business Validation · Quality Control</p></div>
-  <div class="arrow">↓</div>
-  <div class="block approved"><span class="block-kicker">DELIVERY OUTCOME</span><h2>Approved BA Deliverables</h2><p>Quality · Traceability · Delivery · Business Acceptance</p></div>
-  <svg class="improvement-loop" viewBox="0 0 76 1000" preserveAspectRatio="none" aria-hidden="true">
-    <defs><marker id="returnArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#42dfc2"/></marker></defs>
-    <path class="route" d="M 8 965 H 42 Q 57 965 57 948 V 86 Q 57 68 40 68 H 12" marker-end="url(#returnArrow)"/>
-    <circle class="runner" r="4"><animateMotion dur="5.5s" repeatCount="indefinite" path="M 8 965 H 42 Q 57 965 57 948 V 86 Q 57 68 40 68 H 12"/></circle>
-    <circle class="runner" r="2.5" opacity=".7"><animateMotion dur="5.5s" begin="-2.75s" repeatCount="indefinite" path="M 8 965 H 42 Q 57 965 57 948 V 86 Q 57 68 40 68 H 12"/></circle>
-  </svg>
-  <div class="loop-label">CONTINUOUS IMPROVEMENT</div>
+<section class="intro-strip section-container"><span class="section-index">01 / THE BIG PICTURE</span><div><h2>Great technology starts with<br><span>a better understanding.</span></h2><p>Understand the challenge. Find the right direction. Build with intent. Our BA discovery experience connects your questions to a structured path forward.</p></div><a class="round-link" href="#discovery" aria-label="Explore discovery">↘</a></section>
+<section id="services" class="services-section section-container">
+ <div class="section-top"><div><span class="section-index">02 / OUR SERVICES</span><h2>Built for your next chapter.</h2></div><p>Three connected capabilities.<br>One focus: your business outcomes.</p></div>
+ <div class="service-grid">
+  <article class="service-card service-ai"><div class="service-visual ai-visual" aria-hidden="true"><span></span><span></span><span></span><i></i></div><span class="card-number">01</span><div class="card-content"><span class="service-eyebrow">INTELLIGENCE THAT WORKS</span><h3>Data & AI</h3><p>Turn information into insight. Explore AI assistants, knowledge discovery and workflows built around your business.</p><button data-chat-prompt="I want to explore an AI assistant for my business. What should we clarify first?">Explore Data & AI <span>↗</span></button></div></article>
+  <article class="service-card service-cloud"><div class="service-visual cloud-visual" aria-hidden="true"><i></i><i></i><i></i></div><span class="card-number">02</span><div class="card-content"><span class="service-eyebrow">A FOUNDATION TO GROW</span><h3>Cloud solutions</h3><p>Make room for what comes next. Shape a cloud discovery around your systems, dependencies and operational needs.</p><button data-chat-prompt="Help me scope a cloud transformation discovery. Which systems and constraints should we capture?">Explore cloud <span>↗</span></button></div></article>
+  <article class="service-card service-software"><div class="service-visual software-visual" aria-hidden="true"><i></i><i></i><i></i></div><span class="card-number">03</span><div class="card-content"><span class="service-eyebrow">FROM IDEA TO IMPACT</span><h3>Software engineering</h3><p>Bring business needs into focus. Connect journeys, requirements and acceptance criteria before the build begins.</p><button data-chat-prompt="I have a software product idea. Help me define the business goals, users and initial scope.">Explore engineering <span>↗</span></button></div></article>
+ </div>
 </section>
-<section class="detail-section">
-  <div class="eyebrow detail-eyebrow">02 / STATE EXPLORER</div><h2 class="section-title">BA State Details &amp; Trigger Steps</h2>
-  <p class="sub">General BA E2E is the master process. It triggers the 5-phase / 21-state execution lifecycle below. Select any state to inspect its entry trigger, inputs, ordered BA activities, outputs and transition condition.</p>
-  <div class="detail-layout"><nav class="state-nav" id="stateNav" aria-label="BA state navigation"></nav><article class="detail" id="detail"></article></div>
-</section>
-<p class="footer-note">Planning baseline · Implementation status and AI applicability are tracked separately.</p>
-<section id="printDetails" class="print-details" aria-label="All 21 state details"></section>
+<section id="discovery" class="discovery-section"><div class="section-container discovery-grid">
+ <div class="discovery-copy"><span class="site-kicker">MEET YOUR DISCOVERY PARTNER</span><h2>A good question.<br><span>A clearer next step.</span></h2><p>Start a conversation with the BA Agent. Explore your needs, find relevant lifecycle guidance and bring a structured brief to your internal BA team.</p><button class="site-button primary" data-open-chat>Start a conversation <span>↗</span></button><div class="discovery-note">General discovery guidance · Decisions stay with your team</div></div>
+ <div class="agent-preview"><div class="preview-header"><span class="agent-avatar">✧</span><div><strong>BA Discovery Agent</strong><small>From questions to shared understanding</small></div><span class="preview-badge">DISCOVERY</span></div><div class="preview-message">Where would you like to start?<br><span>Tell me about your business challenge, or explore a topic below.</span></div><div class="preview-prompts"><button data-chat-prompt="Help me start requirement gathering. Which inputs should I prepare?">Gather requirements <span>↗</span></button><button data-chat-prompt="Show me the Phase A AI implementation timeline and deliverables.">Explore the AI roadmap <span>↗</span></button><button data-chat-prompt="What should be included in a handoff to the internal BA team?">Prepare a BA handoff <span>↗</span></button></div><div class="preview-foot"><i></i> Grounded in the BA operating model <span>21 states</span></div></div>
+</div></section>
+<section id="solutions" class="section-container solutions-section"><div class="section-top"><div><span class="section-index">03 / OUR SOLUTIONS</span><h2>Ambition, with a clear direction.</h2></div><p>Choose a starting point.<br>Shape the detail together.</p></div><div class="solution-list"><button data-chat-prompt="Help me discover an AI knowledge assistant use case. What business inputs and success criteria do we need?"><span>01</span><h3>Knowledge & discovery assistants</h3><p>Make existing knowledge easier to find and use.</p><b>↗</b></button><button data-chat-prompt="Help me analyze a business process and identify opportunities for workflow automation."><span>02</span><h3>Business workflow automation</h3><p>Understand the process before automating the steps.</p><b>↗</b></button><a href="./workspace.html"><span>03</span><h3>BA lifecycle & delivery readiness</h3><p>Explore the 5-phase, 21-state operating model.</p><b>↗</b></a></div></section>
+<section id="approach" class="section-container approach-section"><div class="section-top"><div><span class="section-index">04 / HOW WE MOVE FORWARD</span><h2>Clarity at every handoff.</h2></div><a class="inline-link" href="./workspace.html">Open BA Workspace ↗</a></div><div class="approach-grid"><article><span>01</span><h3>Discover</h3><p>Capture the problem, people and outcomes. Surface assumptions early.</p></article><article><span>02</span><h3>Define</h3><p>Connect requirements, process and data to an agreed solution direction.</p></article><article><span>03</span><h3>Build & validate</h3><p>Support delivery with traceability, verification and business acceptance.</p></article><article><span>04</span><h3>Learn & evolve</h3><p>Carry lessons and reusable knowledge into the next iteration.</p></article></div></section>
+<section class="workspace-banner section-container"><div><span class="section-index">INSIDE THE OPERATING MODEL</span><h2>The big picture.<br>The detail to move forward.</h2><p>5 phases. 21 states. One connected view of business analysis.</p></div><a class="site-button primary" href="./workspace.html">Explore BA Workspace <span>↗</span></a></section>
+<section id="contact" class="contact-section"><div class="section-container"><span class="site-kicker">YOUR NEXT CHAPTER STARTS HERE</span><h2>What could we<br><em>build together?</em></h2><button class="site-button white" data-open-chat>Tell us about your idea <span>↗</span></button><a href="https://datumhq.com/en/" target="_blank" rel="noopener">Visit Datum Consulting’s official website ↗</a></div></section>
 </main>
-<script type="module" src="./src/app.js"></script>
+<footer class="site-footer section-container"><a class="footer-brand" href="./index.html">Datum<span> / BA Discovery Experience</span></a><span>Concept experience · Inspired by Datum branding</span><a href="./workspace.html">BA Workspace ↗</a></footer>
+<script type="module" src="./src/site.js"></script><script type="module" src="./src/chat.js"></script>
 </body></html>

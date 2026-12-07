@@ -100,7 +100,8 @@ function select(id, navigate = false){
   ], {duration:1500, easing:'ease-out'});
  }
 }
-select('01');
+const requestedState = new URLSearchParams(location.search).get('state');
+select(all.some(state => state[0] === requestedState) ? requestedState : '01');
 
 // Export a standalone HTML snapshot with inline styles and executable state data.
 document.getElementById('exportHtml').addEventListener('click', async () => {
@@ -111,7 +112,7 @@ document.getElementById('exportHtml').addEventListener('click', async () => {
   if (responses.some(response => !response.ok)) throw new Error('Export source unavailable');
   const [css, data, app] = await Promise.all(responses.map(response => response.text()));
   const doc = document.documentElement.cloneNode(true);
-  doc.querySelectorAll('script, link[rel="stylesheet"]').forEach(node => node.remove());
+  doc.querySelectorAll('script, link[rel="stylesheet"], [data-chat-ui]').forEach(node => node.remove());
   doc.querySelector('#phases').replaceChildren();
   doc.querySelector('#stateNav').replaceChildren();
   doc.querySelector('#detail').replaceChildren();
