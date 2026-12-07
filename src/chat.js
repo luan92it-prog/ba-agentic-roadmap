@@ -39,5 +39,4 @@ input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey
 input.addEventListener('input',()=>{input.style.height='43px';input.style.height=Math.min(input.scrollHeight,105)+'px';});
 document.getElementById('newConversation').addEventListener('click',()=>{if(busy)return;if(history.length&&!confirm(language==='vi'?'Bắt đầu cuộc trao đổi mới? Nội dung hiện tại sẽ được xóa.':'Start a new conversation? Current messages will be cleared.'))return;welcome();input.focus();});
 document.addEventListener('datum:language',event=>{if(busy)return;language=event.detail.language;if(!history.length)welcome();else{updateLabels();status.textContent=language==='vi'?'Các phản hồi tiếp theo sẽ dùng tiếng Việt.':'Future replies will use English.';}});
-document.getElementById('focusAssistant').addEventListener('click',()=>{document.getElementById('experience').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});input.focus({preventScroll:true});});
 welcome();
