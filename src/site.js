@@ -1,187 +1,206 @@
-import { initDatumCatalog } from './datum-catalog.js';
+import { datumArticles } from './datum-articles.js';
+import { companyArticles } from './datum-company-articles.js';
+import { datumBrand } from './datum-brand.js';
 import { offeringsGroups } from './datum-offerings.js';
 import { companyGroups } from './datum-company.js';
-import { datumContact, homeGroup } from './datum-home.js';
+import { detailUrl, language, localizeLinks, vietnamese } from './site-locale.js';
 
-const groups = [...offeringsGroups, ...companyGroups, homeGroup];
-const records = new Map(groups.flatMap(group => group.items.map(item => [item.id, item])));
-const nav = document.getElementById('navigation');
-const mobile = document.getElementById('mobileMenu');
-const experience = document.getElementById('experience');
-const assistantInput = document.getElementById('message');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const copy = vietnamese ? {
+  title: 'Datum Consulting | Cloud, Phần mềm, Dữ liệu & AI',
+  clients: 'Khách hàng',
+  services: 'Dịch vụ',
+  solutions: 'Giải pháp',
+  industries: 'Ngành',
+  stories: 'Dự án thành công',
+  partners: 'Đối tác',
+  contact: 'Liên hệ',
+  story: 'Câu chuyện của chúng tôi',
+  about: 'Về Datum',
+  assistant: 'Trao đổi với Trợ lý Ngân hàng',
+  explore: 'Khám phá dịch vụ',
+  studio: 'Datum Consulting Studio',
+  studioIntro: 'Khám phá văn phòng tương tác',
+  studioRoles: 'Khám phá vai trò',
+  rotate: 'Kéo để xoay',
+  reset: 'Đặt lại góc nhìn',
+  read: 'Tìm hiểu thêm',
+  readCase: 'Xem dự án',
+  perspectives: 'Chia sẻ từ khách hàng',
+  team: 'Đội ngũ',
+  atAGlance: 'Tổng quan về Datum',
+  office: 'Tìm văn phòng',
+  contactForm: 'Biểu mẫu liên hệ',
+  categories: ['Ngân hàng', 'Ngân hàng', 'Bảo hiểm', 'Năng lượng mặt trời', 'Quản lý API', 'Kỹ thuật dữ liệu'],
+  metrics: ['Chuyên gia', 'Kiến trúc sư giải pháp', 'Chuyên gia Cloud có chứng chỉ', 'Nhân sự kỹ thuật giàu kinh nghiệm', 'Dự án khách hàng thành công', 'CAGR doanh thu trong 6 năm qua', 'Tỷ lệ triển khai thành công'],
+} : {
+  read: 'Explore service',
+  readCase: 'Read case study',
+  categories: ['Banking', 'Banking', 'Insurance', 'Solar energy', 'API management', 'Data engineering'],
+};
 
-for (const panel of nav.querySelectorAll('[data-datum-menu]')) {
-  const group = groups.find(item => item.id === panel.dataset.datumMenu);
-  if (!group) continue;
+const byId = id => document.getElementById(id);
+const groups = Object.fromEntries([...offeringsGroups, ...companyGroups].map(group => [group.id, group.items]));
+const articles = { ...datumArticles, ...companyArticles };
 
-  for (const item of group.items) {
-    if (item.navigation === false) continue;
-    const link = document.createElement('a');
-    link.textContent = item.title;
-    link.href = item.source;
-    link.dataset.datumItem = item.id;
-    link.setAttribute('aria-haspopup', 'dialog');
-    panel.append(link);
-  }
-  if (group.id === 'about') {
-    panel.insertBefore(linkTo('Our Team', '#catalog-team'), panel.lastElementChild);
-  }
+function make(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
 }
 
-const menuTriggers = [...nav.querySelectorAll('.nav-trigger')];
-function setMenu(button, open) {
-  button.setAttribute('aria-expanded', String(open));
-  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+function arrow(diagonal = false) {
+  const span = make('span', diagonal ? 'arrow arrow-up' : 'arrow');
+  span.setAttribute('aria-hidden', 'true');
+  return span;
 }
 
-function closeMenus({ restoreFocus = false } = {}) {
-  for (const button of menuTriggers) {
-    if (restoreFocus && button.getAttribute('aria-expanded') === 'true') button.focus();
-    setMenu(button, false);
-  }
+function textWithArrow(node, label, diagonal = false) {
+  node.replaceChildren(label, ' ', arrow(diagonal));
 }
 
-function setMobile(open) {
-  mobile.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-  if (!open) closeMenus();
-}
-
-for (const button of menuTriggers) {
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    closeMenus();
-    setMenu(button, open);
-  });
-
-  button.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowDown') return;
-    event.preventDefault();
-    closeMenus();
-    setMenu(button, true);
-    document.getElementById(button.getAttribute('aria-controls')).querySelector('a')?.focus();
-  });
-}
-
-mobile.addEventListener('click', () => setMobile(mobile.getAttribute('aria-expanded') !== 'true'));
-document.addEventListener('click', event => {
-  if (!event.target.closest('.nav-item')) closeMenus();
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]')) return;
-  closeMenus({ restoreFocus: true });
-  if (nav.classList.contains('open')) {
-    setMobile(false);
-    mobile.focus();
-  }
-});
-
-nav.addEventListener('click', event => {
-  const link = event.target.closest('a');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (link.dataset.datumItem) {
-    const restoreTo = nav.classList.contains('open') && mobile.offsetWidth
-      ? mobile
-      : link.closest('.nav-item')?.querySelector('.nav-trigger');
-    restoreTo?.focus();
-  }
-  setMobile(false);
-});
-
-const serviceIds = new Map([
-  ['data', 'data-ai'],
-  ['cloud', 'cloud'],
-  ['software', 'software'],
-]);
-const serviceTabs = [...document.querySelectorAll('#serviceTabs [role=tab]')];
-const serviceInfo = document.getElementById('serviceInfo');
-const serviceTitle = document.getElementById('serviceTitle');
-const serviceDescription = document.getElementById('serviceDescription');
-const serviceDetails = document.getElementById('serviceDiscuss');
-serviceDetails.setAttribute('aria-haspopup', 'dialog');
-
-function selectService(id) {
-  const banking = id === 'banking';
-  const service = records.get(serviceIds.get(id));
-  if (!banking && !service) return;
-
-  for (const tab of serviceTabs) {
-    const selected = tab.dataset.service === id;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  }
-
-  experience.hidden = !banking;
-  serviceInfo.hidden = banking;
-  if (service) {
-    serviceTitle.textContent = service.title;
-    serviceDescription.textContent = service.description;
-    serviceDetails.dataset.datumItem = service.id;
-    serviceInfo.setAttribute('aria-labelledby', `tab-${id}`);
-  }
-}
-
-const tabList = document.getElementById('serviceTabs');
-tabList.addEventListener('click', event => {
-  const tab = event.target.closest('[role=tab]');
-  if (tab) selectService(tab.dataset.service);
-});
-
-tabList.addEventListener('keydown', event => {
-  const index = serviceTabs.indexOf(document.activeElement);
-  if (index === -1) return;
-
-  let next;
-  switch (event.key) {
-    case 'ArrowRight': next = (index + 1) % serviceTabs.length; break;
-    case 'ArrowLeft': next = (index - 1 + serviceTabs.length) % serviceTabs.length; break;
-    case 'Home': next = 0; break;
-    case 'End': next = serviceTabs.length - 1; break;
-    default: return;
-  }
-  event.preventDefault();
-  selectService(serviceTabs[next].dataset.service);
-  serviceTabs[next].focus();
-});
-
-let language = 'en';
-const languageToggle = document.getElementById('languageToggle');
-languageToggle.addEventListener('click', () => {
-  language = language === 'en' ? 'vi' : 'en';
-  languageToggle.firstChild.textContent = language.toUpperCase();
-  languageToggle.setAttribute('aria-label', language === 'en'
-    ? 'Switch chat language to Vietnamese'
-    : 'Switch chat language to English');
-  document.dispatchEvent(new CustomEvent('datum:language', { detail: { language } }));
-  setMobile(false);
-});
-
-document.getElementById('focusAssistant').addEventListener('click', () => {
-  selectService('banking');
-  experience.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  assistantInput.focus({ preventScroll: true });
-});
-
-function linkTo(label, href) {
-  const link = document.createElement('a');
-  link.textContent = label;
-  link.href = href;
+function linkTo(id, className) {
+  const link = make('a', className);
+  link.href = detailUrl(id);
   return link;
 }
 
-document.getElementById('datumContactLinks').append(
-  linkTo(datumContact.email, `mailto:${datumContact.email}`),
-  ' · ',
-  linkTo(datumContact.phone, datumContact.phoneLink),
-  ' · ',
-  linkTo('Our offices', '#catalog-contact'),
-);
-document.getElementById('datumFooterLinks').append(
-  linkTo('Privacy', 'https://datumhq.com/en/privacy-statement'),
-  linkTo('Terms of use', 'https://datumhq.com/en/terms-of-use'),
-  linkTo('Datum in Vietnamese', 'https://datumhq.com/vi/'),
-);
+function officialImage({ src, alt }) {
+  const image = make('img');
+  image.src = src;
+  image.alt = alt;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  return image;
+}
 
-initDatumCatalog({ groups });
+function renderHome() {
+  const home = articles['datum-home'];
+  const story = home?.sections.find(section => ['Our story', 'Về Datum'].includes(section.title));
+  byId('home-title').textContent = home?.title || datumBrand.home.title;
+  byId('homeDescription').textContent = home?.lead || datumBrand.home.description;
+  byId('aboutDescription').textContent = story?.paragraphs?.[0] || datumBrand.home.sections.find(section => section.title === 'Our story').paragraphs[0];
+  byId('datumOfficePhoto').append(officialImage(datumBrand.editorial.office));
+
+  for (const [id, logos] of [['clientLogos', datumBrand.clients], ['partnerLogos', datumBrand.partners]]) {
+    for (const logo of logos) {
+      const entry = make('li');
+      entry.append(officialImage({ src: logo.image, alt: logo.name }));
+      byId(id).append(entry);
+    }
+  }
+
+  for (const i of [0, 1, 2, 6]) {
+    const metric = datumBrand.home.metrics[i];
+    const item = make('div');
+    item.append(make('dt', '', copy.metrics?.[i] || metric.label), make('dd', '', metric.value));
+    byId('datumMetrics').append(item);
+  }
+
+  for (const item of groups.services) {
+    const article = articles[item.id];
+    const card = linkTo(item.id, 'service-link');
+    const label = make('span', 'text-link', copy.read);
+    label.append(arrow());
+    card.append(
+      make('h3', '', article.title),
+      make('p', '', article.lead || article.subtitle),
+      label,
+    );
+    byId('serviceOffers').append(card);
+  }
+
+  for (const [id, group] of [['solutionOffers', 'solutions'], ['industryOffers', 'industries']]) {
+    for (const item of groups[group]) {
+      const row = make('li');
+      const link = linkTo(item.id);
+      textWithArrow(link, articles[item.id].title, true);
+      row.append(link);
+      byId(id).append(row);
+    }
+  }
+
+  groups.stories.filter(item => datumBrand.caseImages[item.id]).forEach((item, index) => {
+    const link = linkTo(item.id, 'story-card');
+    const photo = make('div', 'story-image');
+    const image = datumBrand.caseImages[item.id];
+    photo.append(officialImage({ ...image, alt: '' }));
+    const body = make('div', 'story-text');
+    const label = make('span', 'text-link', copy.readCase);
+    label.append(arrow());
+    body.append(
+      make('span', 'eyebrow', copy.categories[index]),
+      make('h3', '', articles[item.id].title),
+      label,
+    );
+    link.append(photo, body);
+    byId('caseStudies').append(link);
+  });
+
+  const contact = datumBrand.contact;
+  const email = make('a', '', contact.email);
+  email.href = `mailto:${contact.email}`;
+  const phone = make('a', '', contact.phone);
+  phone.href = contact.phoneLink;
+  byId('contactLinks').replaceChildren(email, phone);
+}
+
+function translateInterface() {
+  document.title = copy.title;
+  for (const [id, key] of Object.entries({
+    'clients-title': 'clients', 'services-title': 'services', 'solutions-title': 'solutions',
+    'industries-title': 'industries', 'stories-title': 'stories', 'partners-title': 'partners',
+    'about-title': 'story', aboutKicker: 'about', 'contact-title': 'contact', officeTitle: 'studio',
+    teamToggle: 'studioRoles', resetView: 'reset',
+  })) byId(id).textContent = copy[key];
+
+  for (const [selector, key, diagonal] of [
+    ['.hero-actions .button', 'assistant'],
+    ['.hero-service-link', 'explore'],
+    ['#stories .text-link', 'perspectives', true],
+    ['.about-actions a:nth-child(1)', 'about', true],
+    ['.about-actions a:nth-child(2)', 'team', true],
+    ['.about-actions a:nth-child(3)', 'atAGlance', true],
+    ['.contact-inner .button', 'office', true],
+    ['.contact-form-link', 'contactForm', true],
+  ]) textWithArrow(document.querySelector(selector), copy[key], diagonal);
+
+  document.querySelector('.contact-form-link').href = 'https://datumhq.com/vi/contact-us/';
+  document.querySelector('.office-heading p').textContent = copy.studioIntro;
+  document.querySelector('.office-footer > span').textContent = copy.rotate;
+  document.querySelector('.skip-link').textContent = 'Chuyển đến nội dung';
+  byId('zoomIn').setAttribute('aria-label', 'Phóng to');
+  byId('zoomOut').setAttribute('aria-label', 'Thu nhỏ');
+  for (const [selector, labels] of [
+    ['.footer-main nav a', ['Dịch vụ', 'Dự án thành công', 'Đội ngũ', 'Tuyển dụng', 'Liên hệ']],
+    ['.footer-meta nav a:not([data-site-language])', ['Chính sách bảo mật', 'Điều khoản sử dụng']],
+  ]) document.querySelectorAll(selector).forEach((link, index) => { link.textContent = labels[index]; });
+}
+
+if (vietnamese) {
+  translateInterface();
+  const [offerings, company] = await Promise.all([
+    import('./datum-articles-vi.js'),
+    import('./datum-company-vi.js'),
+  ]);
+  Object.assign(articles, offerings.datumArticlesVi, company.companyArticlesVi);
+}
+renderHome();
+localizeLinks();
+
+const languageToggle = byId('languageToggle');
+let chatLanguage = language;
+function updateChatLanguage() {
+  languageToggle.textContent = chatLanguage.toUpperCase();
+  languageToggle.setAttribute('aria-label', chatLanguage === 'en' ? 'Switch chat language to Vietnamese' : 'Chuyển ngôn ngữ trò chuyện sang tiếng Anh');
+  document.dispatchEvent(new CustomEvent('datum:language', { detail: { language: chatLanguage } }));
+}
+if (vietnamese) {
+  languageToggle.textContent = 'VI';
+  languageToggle.setAttribute('aria-label', 'Chuyển ngôn ngữ trò chuyện sang tiếng Anh');
+}
+
+languageToggle.addEventListener('click', () => {
+  chatLanguage = chatLanguage === 'en' ? 'vi' : 'en';
+  updateChatLanguage();
+});

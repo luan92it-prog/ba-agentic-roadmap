@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2545">
+  <meta name="description" content="Explore Datum Consulting’s services, solutions, industries and client projects.">
+  <title>Explore Datum Consulting</title>
+  <link rel="icon" href="./assets/datum/favicon.png">
+  <link rel="icon" href="./assets/datum/favicon.png">
+  <link rel="stylesheet" href="./src/site.css">
+  <link rel="stylesheet" href="./src/detail.css">
+</head>
+<body class="detail-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Datum Consulting home"><img src="./assets/datum/logo-color.png" alt="Datum Consulting" width="145" height="42"></a>
+      <button id="mobileMenu" class="mobile-menu" type="button" aria-expanded="false" aria-controls="navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-services">Our Services<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-services" class="nav-panel" data-datum-menu="services" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-solutions">Our Solutions<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-solutions" class="nav-panel" data-datum-menu="solutions" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-industries" class="nav-panel" data-datum-menu="industries" hidden></div>
+        </div>
+        <a class="nav-link" href="./index.html#stories">Success Stories</a>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-about">About Us<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-about" class="nav-panel" data-datum-menu="about" hidden></div>
+        </div>
+        <a class="nav-link nav-contact" href="./index.html#contact">Contact Us <span class="arrow arrow-up" aria-hidden="true"></span></a>
+        <a class="site-language" data-site-language="short" href="./index.html?lang=vi" lang="vi" hreflang="vi" aria-label="Tiếng Việt">VI</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="detail-content"></div>
+    <noscript>
+      <div class="detail-shell detail-missing">
+        <h1>Explore Datum Consulting</h1>
+        <p>JavaScript is required to display articles here. You can read them on <a href="https://datumhq.com/en/">the official Datum website</a>.</p>
+      </div>
+    </noscript>
+  </main>
+  <footer class="detail-footer">
+    <div class="detail-shell detail-footer-inner">
+      <a href="./index.html">Datum Consulting</a>
+      <nav aria-label="Footer navigation">
+        <a data-detail-footer="privacy" href="./detail.html?id=datum-privacy-statement">Privacy Statement</a>
+        <a data-detail-footer="terms" href="./detail.html?id=datum-terms-of-use">Terms of Use</a>
+        <a data-detail-footer="contact" href="./detail.html?id=contact-datum">Contact Us</a>
+        <a data-site-language lang="vi" hreflang="vi" href="./detail.html?lang=vi">Tiếng Việt</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="./src/navigation.js"></script>
+  <script type="module" src="./src/detail.js"></script>
+</body>
+</html>

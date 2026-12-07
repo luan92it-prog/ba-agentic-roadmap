@@ -1,29 +1,11 @@
-# Datum Banking Experience architecture
+# Datum Consulting architecture
 
-## Approved direction
+## Routes and content
 
-The approved visual reference is the mockup showing the Datum corporate header, capability tabs, an interactive office on the left and Banking Assistant on the right. The earlier BA-roadmap-focused redesign was superseded. Its files are archived and are not loaded by the active site or served by the Node runtime.
-
-## Structure
-
-```text
-Datum corporate shell
-├── Our Services / Our Solutions / Industries dropdowns
-├── Success Stories / About Us / Contact Us sections
-├── Banking / Data & AI / Cloud / Software capability tabs
-└── Banking landing experience
-    ├── Datum Consulting Studio
-    │   ├── WebGL office model from the supplied local prototype
-    │   ├── 8 independently scheduled suited consultants
-    │   ├── Obstacle-aware routes and colleague avoidance
-    │   └── Camera controls, pause/resume and team selection
-    └── Datum Banking Assistant
-        ├── Segment selection
-        ├── Journey selection
-        ├── Approved Knowledge Hub excerpts
-        ├── Public source / version label
-        └── English / Vietnamese chat
-```
+- `index.html` groups services, solutions, industries, success stories, company, and contact around the interactive studio and inline Banking Assistant.
+- `detail.html?id=<id>` displays the source-backed article with optional figures, FAQ, images, and a table of contents. The `lang=vi` query applies to both routes, and local links preserve the selected language.
+- `src/navigation.js` provides the responsive dropdown menu shared by both templates. The landing page is rendered by `src/site.js`; article layout and section anchors come from `src/detail.js`.
+- DatumHQ offers public pages in English and Vietnamese. `scripts/import-datum-content.py` refreshes nine offerings and six cases in both languages. Company-related content and official asset URLs have separate records with original source links.
 
 ## Runtime
 
@@ -64,7 +46,9 @@ The current assistant is reference-only, even if a historical OPENAI_API_KEY env
 
 | Module | Responsibility |
 | --- | --- |
-| `site.js` / `site.css` | Corporate menus, capability panels, keyboard navigation and approved visual structure |
+| `site.js` / `site.css` / `studio.css` | Corporate landing and interactive studio layout |
+| `navigation.js` / `site-locale.js` | Responsive dropdowns, keyboard navigation, and language-aware URLs |
+| `detail.js` / `detail.css` | Source-backed, bilingual detail pages |
 | `office.js` | Meshes, suit rigs, camera and picking |
 | `office-motion.js` | Pure deterministic simulation, scheduling, routing and avoidance |
 | `chat.js` | Inline conversation, choices, language, source labels and error recovery |
@@ -84,4 +68,4 @@ The current assistant is reference-only, even if a historical OPENAI_API_KEY env
 
 ## Deployment
 
-GitHub Pages works without a backend or key because the public approved knowledge package is bundled with the client. Node hosting also validates and routes requests on the server. The server does not expose the archive, environment files or implementation modules under `lib/`. A broader public deployment should publish only `index.html` and `src/`; archival content is retained for project history, not navigation.
+GitHub Pages works without a backend or key because the public approved knowledge package is bundled with the client. Node hosting also validates and routes requests on the server. The server does not expose the archive, environment files or implementation modules under `lib/`. A static deployment serves `index.html`, `detail.html`, `src/`, and `assets/datum/`.

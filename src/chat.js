@@ -1,13 +1,14 @@
 import { respondBanking, welcomeBanking } from './knowledge.js';
 import { chatApiBase } from './config.js';
+import { language as siteLanguage } from './site-locale.js';
 const messages=document.getElementById('chatMessages'),input=document.getElementById('message'),form=document.getElementById('bankingChat'),send=document.getElementById('sendMessage'),status=document.getElementById('chatStatus');
-let language='en',context={},busy=false,history=[];
+let language=siteLanguage,context={},busy=false,history=[];
 const base=chatApiBase.replace(/\/$/,'');
 const localStatic=!base&&(location.hostname.endsWith('.github.io')||location.protocol==='file:');
 let backend=false;
 const ready=(async()=>{try{if(localStatic)return;const response=await fetch(`${base}/api/health`,{signal:AbortSignal.timeout(3000)});backend=response.ok;}catch{backend=false;}})();
 const text=()=>language==='vi'?{you:'Bạn',source:'Nguồn',busy:'Đang tra cứu nội dung được duyệt…',send:'Gửi',placeholder:'Bạn cần hỗ trợ vấn đề Banking nào hôm nay?',new:'Cuộc trao đổi mới',subtitle:'Tư vấn tổng quan · Theo Knowledge Hub',mode:'Chế độ tham chiếu',foot:'Tư vấn tổng quan. Đội dự án xác nhận phạm vi và yêu cầu.'}:{you:'You',source:'Knowledge Hub',busy:'Looking up approved guidance…',send:'Send',placeholder:'Tell us what you need help with…',new:'New conversation',subtitle:'General guidance from Knowledge Hub',mode:'Reference mode',foot:'General discovery only. Your project team confirms scope and requirements.'};
-function updateLabels(){const t=text();send.textContent=t.send;input.placeholder=t.placeholder;document.getElementById('newConversation').textContent=t.new;document.getElementById('assistantSubtitle').textContent=t.subtitle;document.getElementById('assistantMode').textContent=t.mode;document.getElementById('chatFootnote').textContent=t.foot;}
+function updateLabels(){const t=text();send.firstChild.textContent=t.send+' ';input.placeholder=t.placeholder;document.getElementById('newConversation').textContent=t.new;document.getElementById('assistantSubtitle').textContent=t.subtitle;document.getElementById('assistantMode').textContent=t.mode;document.getElementById('chatFootnote').textContent=t.foot;}
 function addMessage(role,content,sources=[]){
  const row=document.createElement('article');row.className=`chat-message ${role}`;
  const author=document.createElement('span');author.textContent=role==='user'?text().you:'Datum Consulting';

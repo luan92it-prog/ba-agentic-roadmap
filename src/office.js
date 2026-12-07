@@ -1,7 +1,8 @@
 import { createOfficeSimulation } from './office-motion.js';
+import { vietnamese } from './site-locale.js';
 
 (()=>{
-const canvas=document.getElementById('world'),gl=canvas.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.getElementById('officeFallback').hidden=false;canvas.hidden=true;return;}
+const canvas=document.getElementById('world'),gl=canvas.getContext('webgl',{antialias:true,alpha:true});if(!gl){document.getElementById('officeFallback').hidden=false;canvas.hidden=true;document.querySelector('.office-controls').hidden=true;document.querySelector('.office-footer').hidden=true;return;}
 const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 vp;uniform vec3 offset;uniform vec3 tint;uniform float yaw;uniform float pitch;varying vec3 col;void main(){float c=cos(yaw),s=sin(yaw),cp=cos(pitch),sp=sin(pitch);mat3 rot=mat3(c,0.,-s,0.,1.,0.,s,0.,c)*mat3(1.,0.,0.,0.,cp,sp,0.,-sp,cp);vec3 normal=rot*n;float light=.58+.42*max(dot(normal,normalize(vec3(-.5,1.,.7))),0.);col=tint*light;gl_Position=vp*vec4(rot*p+offset,1.);}`;
 const fs=`precision mediump float;varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}let program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);gl.useProgram(program);
@@ -60,13 +61,15 @@ for(const x of [-4.5,-2.5]){box(x,.88,5.42,.75,.13,.72,'283644');box(x,1.18,5.78
 // Water station.
 box(-6.3,.73,-4.9,.72,1.3,.65,'e8eef8');box(-6.3,1.62,-4.9,.48,.55,.48,'93bfdf');box(-6.3,1.08,-4.55,.35,.18,.06,'355a8a');
 const homes=[...desks.map(([x,z])=>[x,z+1.12]),[-4.5,5.42],[-2.5,5.42]];
-const roles=['Retail strategy','Digital banking','SME solutions','Enterprise advisory','Journey design','Data & integration','Banking research','Solution consulting'];
+const roles=vietnamese
+ ? ['Chiến lược bán lẻ','Ngân hàng số','Giải pháp SME','Tư vấn doanh nghiệp','Thiết kế hành trình','Dữ liệu và tích hợp','Nghiên cứu ngân hàng','Tư vấn giải pháp']
+ : ['Retail strategy','Digital banking','SME solutions','Enterprise advisory','Journey design','Data & integration','Banking research','Solution consulting'];
 const suits=['263b59','414b58','304359','505764','293b50','3c4658','293c4f','485363'];
 const skins=['d9ab89','c59271','e1b392','c98f6f','e3ba99','b98263','d4a684','cfa07e'];
 const hairs=['282b31','41302c','302d30','5e4635','292b30','44392e','30363b','4c3c33'];
 const simulation=createOfficeSimulation(homes);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');simulation.paused=reduced.matches;
-const setPause=(paused)=>{simulation.paused=paused;const button=document.getElementById('pauseActivity');button.textContent=paused?'Resume activity':'Pause activity';button.setAttribute('aria-pressed',String(paused));};
+const setPause=(paused)=>{simulation.paused=paused;const button=document.getElementById('pauseActivity');button.textContent=vietnamese?(paused?'Tiếp tục':'Tạm dừng'):(paused?'Resume activity':'Pause activity');button.setAttribute('aria-pressed',String(paused));};
 setPause(reduced.matches);document.getElementById('pauseActivity').onclick=()=>setPause(!simulation.paused);reduced.addEventListener('change',event=>setPause(event.matches));
 let selected=-1;
 const rigs=homes.map((home,index)=>{
@@ -101,7 +104,8 @@ const rigs=homes.map((home,index)=>{
  return pieces;
 });
 function sub(a,b){return a.map((x,i)=>x-b[i]);}function norm(a){let l=Math.hypot(...a)||1;return a.map(x=>x/l);}function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}function dot(a,b){return a.reduce((sum,x,i)=>sum+x*b[i],0);}function mul(a,b){let out=Array(16).fill(0);for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)out[j*4+i]+=a[k*4+i]*b[j*4+k];return out;}
-let az=.68,el=.71,dist=23,drag=false,lastX=0,lastY=0,moved=0,vp=[];
+const initialDistance=24.5;
+let az=.68,el=.71,dist=initialDistance,drag=false,lastX=0,lastY=0,moved=0,vp=[];
 const target=[0,.45,0],stage=document.querySelector('.office-stage');
 const signs=[{text:'Datum',sub:'Consulting',x:-7.3,y:2.3,z:-5.65,brand:true},{text:'Caring',x:-3.7,y:1.5,z:-5.68},{text:'Sharing',x:.1,y:1.5,z:-5.68},{text:'Board Room',x:5,y:1.5,z:-5.68}].map(sign=>{const el=document.createElement('div');el.className='room-sign'+(sign.brand?' datum-wall-logo':'');el.textContent=sign.text;if(sign.sub){const small=document.createElement('small');small.textContent=sign.sub;el.append(small);}document.getElementById('labels').append(el);return {...sign,el};});
 const tooltip=document.createElement('button');tooltip.className='map-label';tooltip.hidden=true;tooltip.type='button';tooltip.innerHTML='<b></b><small></small>';tooltip.onclick=()=>{selected=-1;};document.getElementById('labels').append(tooltip);
@@ -118,7 +122,7 @@ function render(t){
  simulation.step(dt);if(!simulation.paused)seconds+=dt;
  const ratio=Math.min(devicePixelRatio||1,1.75,Math.sqrt(2500000/(width*height))),w=Math.round(width*ratio),h=Math.round(height*ratio);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
- gl.viewport(0,0,w,h);gl.clearColor(.969,.977,.994,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  const eye=[Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist],f=norm(sub(eye,target)),r=norm(cross([0,1,0],f)),u=cross(f,r),view=[r[0],u[0],f[0],0,r[1],u[1],f[1],0,r[2],u[2],f[2],0,-dot(r,eye),-dot(u,eye),-dot(f,eye),1];
  const aspect=w/h,size=dist*.38*Math.max(1,1.27/aspect),projection=[1/(size*aspect),0,0,0,0,1/size,0,0,0,0,-2/100,0,0,0,-1,1];vp=mul(projection,view);gl.uniformMatrix4fv(loc.vp,false,new Float32Array(vp));
  for(const object of objects)draw(object);
@@ -161,6 +165,6 @@ canvas.addEventListener('pointermove',event=>{if(!drag)return;const dx=event.cli
 canvas.addEventListener('pointerup',event=>{drag=false;if(moved>8)return;const rect=canvas.getBoundingClientRect();let nearest=-1,distance=40;simulation.actors.forEach(actor=>{const [x,y]=project(actor.x,1.4,actor.z),d=Math.hypot(event.clientX-rect.left-x,event.clientY-rect.top-y);if(d<distance){nearest=actor.id;distance=d;}});selected=selected===nearest?-1:nearest;});
 canvas.addEventListener('pointercancel',()=>drag=false);
 const zoom=amount=>{dist=Math.max(17,Math.min(32,dist+amount));};
-document.getElementById('zoomOut').onclick=()=>zoom(2);document.getElementById('zoomIn').onclick=()=>zoom(-2);document.getElementById('resetView').onclick=()=>{az=.68;el=.71;dist=23;selected=-1;};
+document.getElementById('zoomOut').onclick=()=>zoom(2);document.getElementById('zoomIn').onclick=()=>zoom(-2);document.getElementById('resetView').onclick=()=>{az=.68;el=.71;dist=initialDistance;selected=-1;};
 canvas.addEventListener('wheel',event=>{if(!event.ctrlKey&&!event.metaKey)return;event.preventDefault();zoom(event.deltaY*.012);},{passive:false});
 })();

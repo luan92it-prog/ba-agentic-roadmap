@@ -1,53 +1,207 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102347"><title>Banking Solutions | Datum Consulting</title><meta name="description" content="Explore banking journeys with Datum Consulting. Meet the team in our interactive consulting studio and start a conversation with the Banking Assistant."><link rel="stylesheet" href="./src/site.css"><link rel="stylesheet" href="./src/datum-catalog.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c254b">
+  <meta name="description" content="Explore Datum Consulting's services, solutions, and client projects. Visit our interactive consulting studio and talk to the Datum Banking Assistant.">
+  <title>Datum Consulting | Cloud, Software, Data &amp; AI</title>
+  <link rel="icon" href="./assets/datum/favicon.png">
+  <link rel="stylesheet" href="./src/site.css">
+  <link rel="stylesheet" href="./src/studio.css">
+</head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="header">
- <div class="header-inner">
-  <a class="brand" href="./index.html" aria-label="Datum Consulting home"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 3 43 14v24L24 49 5 38V14L24 3Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="m24 18 10 6v12l-10 6-10-6V24Z" fill="#75b8ec"/></svg><span>Datum<small>Consulting</small></span></a>
-  <button id="mobileMenu" class="mobile-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  <nav id="navigation" class="navigation" aria-label="Main navigation">
-   <div class="nav-item">
-    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-services">Our Services<span class="chevron" aria-hidden="true"></span></button>
-    <div id="menu-services" class="nav-panel" data-datum-menu="services" hidden></div>
-   </div>
-   <div class="nav-item">
-    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-solutions">Our Solutions<span class="chevron" aria-hidden="true"></span></button>
-    <div id="menu-solutions" class="nav-panel" data-datum-menu="solutions" hidden></div>
-   </div>
-   <div class="nav-item">
-    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<span class="chevron" aria-hidden="true"></span></button>
-    <div id="menu-industries" class="nav-panel" data-datum-menu="industries" hidden></div>
-   </div>
-   <a class="nav-link" href="#catalog-stories">Success Stories</a>
-   <div class="nav-item">
-    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-about">About Us<span class="chevron" aria-hidden="true"></span></button>
-    <div id="menu-about" class="nav-panel" data-datum-menu="about" hidden></div>
-   </div>
-   <a class="nav-link" href="#contact">Contact Us</a>
-   <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch chat language to Vietnamese">EN<span class="chevron" aria-hidden="true"></span></button>
-  </nav>
- </div>
-</header>
-<main id="main">
-<div class="page-shell"><section class="page-intro"><div class="breadcrumb"><a href="./index.html">Home</a><span>/</span><span>Banking Solutions</span></div><h1>Banking solutions. Let’s talk.</h1><p>Explore your business needs with our consulting team.</p></section>
-<div id="serviceTabs" class="service-tabs" role="tablist" aria-label="Explore our capabilities"><button id="tab-banking" role="tab" aria-selected="true" aria-controls="experience" data-service="banking">Banking</button><button id="tab-data" role="tab" aria-selected="false" aria-controls="serviceInfo" tabindex="-1" data-service="data">Data & AI</button><button id="tab-cloud" role="tab" aria-selected="false" aria-controls="serviceInfo" tabindex="-1" data-service="cloud">Cloud</button><button id="tab-software" role="tab" aria-selected="false" aria-controls="serviceInfo" tabindex="-1" data-service="software">Software Engineering</button></div>
-<section id="serviceInfo" class="service-info" role="tabpanel" aria-labelledby="tab-data" hidden><div><span class="eyebrow">OUR SERVICES</span><h2 id="serviceTitle"></h2><p id="serviceDescription"></p></div><button class="button" id="serviceDiscuss" type="button">View service details</button></section>
-<div id="experience" class="experience" role="tabpanel" aria-labelledby="tab-banking">
- <section id="office" class="office-panel" aria-labelledby="officeTitle"><header class="office-heading"><div><h2 id="officeTitle">Datum Consulting Studio</h2><p>Meet the team</p></div><div class="office-controls" aria-label="Office view controls"><button type="button" id="zoomOut">− <span>Zoom out</span></button><button type="button" id="zoomIn">+ <span>Zoom in</span></button><button type="button" id="resetView">Reset view</button></div></header><div class="office-stage"><canvas id="world" role="img" aria-label="Interactive Datum office with eight suited consultants working and moving between desks. Drag to rotate; use the view controls to zoom."></canvas><div id="labels"></div><div id="officeFallback" class="office-fallback" hidden><h3>Meet the Datum team</h3><p>Your browser cannot display this interactive office. You can still use the Banking Assistant.</p></div></div><footer class="office-footer"><button id="teamToggle" aria-expanded="false" aria-controls="teamRoster">Meet our consultants</button><span>Drag to rotate</span><button id="pauseActivity" aria-pressed="false">Pause activity</button></footer><div id="teamRoster" class="team-roster" hidden></div></section>
- <section id="bankingAssistant" class="assistant-panel" aria-labelledby="assistantTitle"><header class="assistant-heading"><span class="assistant-avatar" aria-hidden="true">D</span><div><h2 id="assistantTitle">Datum Banking Assistant</h2><p id="assistantSubtitle">General guidance from Knowledge Hub</p></div><div class="assistant-tools"><button id="newConversation" type="button">New conversation</button><span id="assistantMode" class="reference-mode">Reference mode</span></div></header><div id="chatMessages" class="chat-messages" role="log" aria-label="Banking conversation" aria-live="polite"></div><form id="bankingChat" class="chat-form"><p id="chatStatus" class="chat-status" role="status"></p><div class="composer"><label class="sr-only" for="message">Your banking question</label><textarea id="message" rows="1" maxlength="3000" required placeholder="Tell us what you need help with…"></textarea><button type="submit" id="sendMessage" class="button">Send</button></div><p id="chatFootnote" class="chat-footnote">General discovery only. Your project team confirms scope and requirements.</p></form></section>
-</div></div>
-<section id="datumCatalog" aria-label="Datum Consulting catalogue"></section>
-<section id="contact" class="contact-section">
- <div class="content-width contact-inner">
-  <div><span class="eyebrow">CONTACT US</span><h2>Contact Datum Consulting</h2><p id="datumContactLinks"></p></div>
-  <div class="contact-actions"><button class="button" id="focusAssistant" type="button">Start a banking conversation</button><a class="text-link" href="https://datumhq.com/en/contact-us" target="_blank" rel="noopener">Open Datum’s contact form</a></div>
- </div>
-</section>
-</main>
-<footer class="site-footer">
- <div class="content-width"><span>Datum Consulting</span><nav id="datumFooterLinks" aria-label="Datum reference links"></nav><a href="#main">Back to top</a></div>
-</footer>
-<script type="module" src="./src/site.js"></script><script type="module" src="./src/chat.js"></script><script type="module" src="./src/office.js"></script>
-</body></html>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Datum Consulting home"><img src="./assets/datum/logo-color.png" alt="Datum Consulting" width="145" height="42"></a>
+      <button id="mobileMenu" class="mobile-menu" type="button" aria-expanded="false" aria-controls="navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-services">Our Services<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-services" class="nav-panel" data-datum-menu="services" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-solutions">Our Solutions<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-solutions" class="nav-panel" data-datum-menu="solutions" hidden></div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-industries" class="nav-panel" data-datum-menu="industries" hidden></div>
+        </div>
+        <a class="nav-link" href="#stories">Success Stories</a>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-about">About Us<span class="chevron" aria-hidden="true"></span></button>
+          <div id="menu-about" class="nav-panel" data-datum-menu="about" hidden></div>
+        </div>
+        <a class="nav-link nav-contact" href="#contact">Contact Us <span class="arrow arrow-up" aria-hidden="true"></span></a>
+        <a class="site-language" data-site-language="short" href="./index.html?lang=vi" lang="vi" hreflang="vi" aria-label="Tiếng Việt">VI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="wrap hero-inner">
+        <div class="hero-heading">
+          <h1 id="home-title">Pioneering the Future of Digital innovation</h1>
+        </div>
+        <div class="hero-summary">
+          <p id="homeDescription">Cloud, software engineering, and data &amp; AI.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#bankingAssistant">Talk to our Banking Assistant <span class="arrow" aria-hidden="true"></span></a>
+            <a class="hero-service-link" href="#services">Explore services <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="studio" aria-label="Datum Consulting Studio and Banking Assistant">
+      <div class="wrap experience" id="experience">
+        <section id="office" class="office-panel" aria-labelledby="officeTitle">
+          <header class="office-heading">
+            <div><h2 id="officeTitle">Datum Consulting Studio</h2><p>Explore our interactive office</p></div>
+            <div class="office-controls" aria-label="Office view controls">
+              <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+              <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+              <button type="button" id="resetView">Reset view</button>
+            </div>
+          </header>
+          <div class="office-stage">
+            <canvas id="world" role="img" aria-label="Interactive Datum office with eight suited consultants working and moving between desks. Drag to rotate, or use the view controls to zoom."></canvas>
+            <div id="labels"></div>
+            <div id="officeFallback" class="office-fallback" hidden><h3>Meet the Datum team</h3><p>You can still talk with the Banking Assistant.</p><a href="./detail.html?id=our-team">Meet our leadership</a></div>
+          </div>
+          <footer class="office-footer">
+            <button id="teamToggle" aria-expanded="false" aria-controls="teamRoster">Explore studio roles</button>
+            <span>Drag to rotate</span>
+            <button id="pauseActivity" aria-pressed="false">Pause activity</button>
+          </footer>
+          <div id="teamRoster" class="team-roster" hidden></div>
+        </section>
+
+        <section id="bankingAssistant" class="assistant-panel" aria-labelledby="assistantTitle">
+          <header class="assistant-heading">
+            <span class="assistant-avatar" aria-hidden="true">D</span>
+            <div class="assistant-identity"><h2 id="assistantTitle">Datum Banking Assistant</h2><p id="assistantSubtitle">General guidance from Knowledge Hub</p></div>
+            <div class="assistant-tools">
+              <button id="languageToggle" type="button" aria-label="Switch chat language to Vietnamese">EN</button>
+              <button id="newConversation" type="button">New conversation</button>
+            </div>
+          </header>
+          <div id="chatMessages" class="chat-messages" role="log" aria-label="Banking conversation" aria-live="polite"></div>
+          <form id="bankingChat" class="chat-form">
+            <p id="chatStatus" class="chat-status" role="status"></p>
+            <div class="composer">
+              <label class="sr-only" for="message">Your banking question</label>
+              <textarea id="message" rows="1" maxlength="3000" required placeholder="Tell us what you need help with…"></textarea>
+              <button type="submit" id="sendMessage" class="button">Send <span class="arrow" aria-hidden="true"></span></button>
+            </div>
+            <div class="chat-meta"><span id="assistantMode" class="reference-mode">Reference mode</span><p id="chatFootnote" class="chat-footnote">General discovery only. Your project team confirms scope and requirements.</p></div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="clients-band" aria-labelledby="clients-title">
+      <div class="wrap clients-inner">
+        <h2 id="clients-title">Our clients</h2>
+        <ul class="logo-list" id="clientLogos"></ul>
+      </div>
+    </section>
+
+    <section id="services" class="section wrap" aria-labelledby="services-title">
+      <div class="section-heading">
+        <h2 id="services-title">Our Services</h2>
+      </div>
+      <div id="serviceOffers" class="service-grid"></div>
+    </section>
+
+    <section class="expertise">
+      <div class="wrap expertise-inner">
+        <section id="solutions" class="expertise-group" aria-labelledby="solutions-title">
+          <h2 id="solutions-title">Our Solutions</h2>
+          <ul id="solutionOffers" class="offer-list"></ul>
+        </section>
+        <section id="industries" class="expertise-group" aria-labelledby="industries-title">
+          <h2 id="industries-title">Industries</h2>
+          <ul id="industryOffers" class="offer-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="stories" class="section wrap" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <h2 id="stories-title">Success Stories</h2>
+        <a class="text-link" href="./detail.html?id=client-perspectives">Client perspectives <span class="arrow arrow-up" aria-hidden="true"></span></a>
+      </div>
+      <div id="caseStudies" class="story-grid"></div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div>
+          <span class="eyebrow" id="aboutKicker">About Datum</span>
+          <h2 id="about-title">Our story</h2>
+          <p id="aboutDescription"></p>
+          <div class="about-actions">
+            <a class="text-link" href="./detail.html?id=about-datum">About Datum <span class="arrow arrow-up" aria-hidden="true"></span></a>
+            <a class="text-link" href="./detail.html?id=our-team">Our team <span class="arrow arrow-up" aria-hidden="true"></span></a>
+            <a class="text-link" href="./detail.html?id=datum-home">Datum at a glance <span class="arrow arrow-up" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <figure id="datumOfficePhoto" class="about-photo"></figure>
+        <dl id="datumMetrics" class="metric-list"></dl>
+      </div>
+    </section>
+
+    <section class="partner-band" aria-labelledby="partners-title">
+      <div class="wrap clients-inner">
+        <h2 id="partners-title">Our partners</h2>
+        <ul class="logo-list" id="partnerLogos"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contact-title">Contact Us</h2>
+          <p id="contactLinks" class="contact-links"></p>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-form-link text-link" href="https://datumhq.com/en/contact-us/">Contact form <span class="arrow arrow-up" aria-hidden="true"></span></a>
+          <a class="button button-white" href="./detail.html?id=contact-datum">Find an office <span class="arrow arrow-up" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="./index.html" aria-label="Datum Consulting home"><img src="./assets/datum/logo-white.png" alt="Datum Consulting" width="145" height="42"></a>
+        <nav aria-label="Footer">
+          <a href="#services">Services</a>
+          <a href="#stories">Success Stories</a>
+          <a href="./detail.html?id=our-team">Our Team</a>
+          <a href="./detail.html?id=careers">Careers</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>Datum Consulting</span>
+        <nav aria-label="Website policies and languages">
+          <a href="./detail.html?id=datum-privacy-statement">Privacy Statement</a>
+          <a href="./detail.html?id=datum-terms-of-use">Terms of Use</a>
+          <a data-site-language lang="vi" hreflang="vi" href="./index.html?lang=vi">Tiếng Việt</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/navigation.js"></script>
+  <script type="module" src="./src/site.js"></script>
+  <script type="module" src="./src/chat.js"></script>
+  <script type="module" src="./src/office.js"></script>
+</body>
+</html>
