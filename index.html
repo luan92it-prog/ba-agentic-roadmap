@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Model for BA | Lifecycle Architecture</title>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body><main class="wrap">
+<header class="page-header">
+  <a class="brand" href="#"><span class="datum-wordmark">Datum<small>Consulting</small></span><span class="brand-divider">/</span> BA AGENTIC AI</a>
+  <span class="workspace-status"><i></i> Operating model · Planning</span>
+</header>
+<section class="page-intro">
+  <div class="hero-geometry" aria-hidden="true"><div class="geometry-orbit orbit-one"></div><div class="geometry-orbit orbit-two"></div><div class="geometry-core"></div><span>CONNECTED INTELLIGENCE</span></div>
+  <div class="eyebrow">BUSINESS ANALYSIS / OPERATING ARCHITECTURE</div>
+  <h1>From business intent.<br><span>To intelligent delivery.</span></h1>
+  <p>A connected view of the BA lifecycle, with human expertise<br class="desktop-break"> and agentic AI working together at every defined handoff.</p>
+  <div class="overview-stats"><span><b>05</b> Lifecycle phases</span><span><b>21</b> Execution states</span><span><b>01</b> AI mapping confirmed</span></div>
+</section>
+<div class="section-heading"><span class="eyebrow">01 / ARCHITECTURE</span><div class="export-actions"><button id="exportHtml" type="button">↓ Export HTML</button><label class="pdf-mode-label" for="pdfMode">PDF</label><select id="pdfMode" aria-label="PDF export mode"><option value="executive">Executive overview</option><option value="full">Full detail · 21 states</option></select><button id="exportPdf" type="button">↓ Export PDF</button></div></div>
+<section class="architecture" aria-label="Agentic AI architecture">
+  <div class="block shared"><span class="block-kicker">KNOWLEDGE FOUNDATION</span><h2>Shared BA AI Repository</h2><p>Skills · Templates · Knowledge · Standards</p></div>
+  <div class="arrow">↓</div>
+  <div class="block project"><span class="block-kicker">PROJECT CONTEXT</span><h2>Project Repository</h2><p>Project Configuration · Documents · Business Rules</p></div>
+  <div class="arrow">↓</div>
+  <section class="general-e2e" aria-label="General BA End-to-End Orchestrator">
+    <div class="e2e-kicker">MASTER PROCESS · LIFECYCLE ORCHESTRATION</div>
+    <h2>GENERAL BA END-TO-END</h2>
+    <p>One general BA operating flow that receives a business request, establishes the engagement context and triggers the relevant BA lifecycle state(s). Each state is entered by its entry trigger and routes forward through its exit / transition trigger; rework can route back when validation fails.</p>
+    <div class="e2e-track"><span>01 · Request Intake & Context</span><span>02 · Determine BA State & Entry Trigger</span><span>03 · Orchestrate State Progression</span></div>
+  </section>
+  <div class="trigger-arrow">↓</div>
+  <div class="trigger-caption">GENERAL BA E2E TRIGGERS THE DETAILED LIFECYCLE</div>
+  <section id="phaseTimeline" class="phase-timeline" aria-label="Phase A implementation timeline"></section>
+  <section class="lifecycle">
+    <div class="life-head"><h2>BA Lifecycle Execution</h2><span>21 States · 5 Phases</span></div>
+    <div id="phases"></div>
+    <div class="ai-note">Implementation defaults to Planned · AI applicability: State 01 confirmed; remaining states pending review.</div>
+  </section>
+  <div class="arrow">↓</div>
+  <div class="block review"><span class="block-kicker">HUMAN CHECKPOINT</span><h2>BA Review &amp; Validation</h2><p>Human-in-the-loop · Business Validation · Quality Control</p></div>
+  <div class="arrow">↓</div>
+  <div class="block approved"><span class="block-kicker">DELIVERY OUTCOME</span><h2>Approved BA Deliverables</h2><p>Quality · Traceability · Delivery · Business Acceptance</p></div>
+  <svg class="improvement-loop" viewBox="0 0 76 1000" preserveAspectRatio="none" aria-hidden="true">
+    <defs><marker id="returnArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#42dfc2"/></marker></defs>
+    <path class="route" d="M 8 965 H 42 Q 57 965 57 948 V 86 Q 57 68 40 68 H 12" marker-end="url(#returnArrow)"/>
+    <circle class="runner" r="4"><animateMotion dur="5.5s" repeatCount="indefinite" path="M 8 965 H 42 Q 57 965 57 948 V 86 Q 57 68 40 68 H 12"/></circle>
+    <circle class="runner" r="2.5" opacity=".7"><animateMotion dur="5.5s" begin="-2.75s" repeatCount="indefinite" path="M 8 965 H 42 Q 57 965 57 948 V 86 Q 57 68 40 68 H 12"/></circle>
+  </svg>
+  <div class="loop-label">CONTINUOUS IMPROVEMENT</div>
+</section>
+<section class="detail-section">
+  <div class="eyebrow detail-eyebrow">02 / STATE EXPLORER</div><h2 class="section-title">BA State Details &amp; Trigger Steps</h2>
+  <p class="sub">General BA E2E is the master process. It triggers the 5-phase / 21-state execution lifecycle below. Select any state to inspect its entry trigger, inputs, ordered BA activities, outputs and transition condition.</p>
+  <div class="detail-layout"><nav class="state-nav" id="stateNav" aria-label="BA state navigation"></nav><article class="detail" id="detail"></article></div>
+</section>
+<p class="footer-note">Planning baseline · Implementation status and AI applicability are tracked separately.</p>
+<section id="printDetails" class="print-details" aria-label="All 21 state details"></section>
+</main>
+<script type="module" src="./src/app.js"></script>
+</body></html>
